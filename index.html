@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعديل الكارت</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+body {
+  background: linear-gradient(135deg, #0b0c2a, #1a1c4d);
+  font-family: 'Cairo', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  color: white;
+}
+
+.form-container {
+  background: rgba(26,28,77,0.95);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+input, button {
+  width: 80%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  box-shadow: 0 0 10px rgba(255,255,255,0.2);
+  text-align: center;
+  transition: 0.3s;
+}
+
+input[type="file"] {
+  padding: 5px;
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  color: white;
+  cursor: pointer;
+}
+
+input:focus {
+  box-shadow: 0 0 15px rgba(255,255,255,0.4);
+  transform: scale(1.02);
+}
+
+button {
+  background: #4f5bd5;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+button:hover {
+  box-shadow: 0 0 20px rgba(255,255,255,0.5);
+  transform: translateY(-3px);
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+  <h2>تعديل بيانات الكارت</h2>
+  <input type="text" id="name" placeholder="الاسم">
+  <input type="file" id="photo" accept="image/*">
+  <input type="text" id="instagram" placeholder="Instagram">
+  <input type="text" id="tiktok" placeholder="TikTok">
+  <input type="text" id="facebook" placeholder="Facebook">
+  <input type="text" id="snapchat" placeholder="Snapchat">
+  <input type="text" id="linkedin" placeholder="LinkedIn">
+  <input type="text" id="instapay" placeholder="InstaPay">
+  <button onclick="saveLinks()">حفظ وعرض الكارت</button>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const cardKey = params.get('card') || 'default';
+
+function saveLinks(){
+  const name = document.getElementById('name').value;
+  const file = document.getElementById('photo').files[0];
+
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      saveData(e.target.result, name);
+    };
+    reader.readAsDataURL(file);
+  }else{
+    saveData(localStorage.getItem('socialLinks_' + cardKey + '_photo') || '', name);
+  }
+}
+
+function saveData(photo, name){
+  const links = {
+    name: name,
+    photo: photo,
+    instagram: document.getElementById('instagram').value,
+    tiktok: document.getElementById('tiktok').value,
+    facebook: document.getElementById('facebook').value,
+    snapchat: document.getElementById
